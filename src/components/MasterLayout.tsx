@@ -99,6 +99,13 @@ export function MasterLayout() {
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
+              <SidebarMenuButton asChild isActive={location.pathname === '/store-assets'}>
+                <Link to="/store-assets">
+                  <Package /> Recursos Play Store
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
               <SidebarMenuButton onClick={signOut}>Sair</SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>

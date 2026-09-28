@@ -243,6 +243,16 @@ export default function Index() {
                   Modelos de Cartão
                 </a>
               </li>
+              <li>
+                <a href="/politica-de-privacidade" className="hover:text-white transition-colors">
+                  Política de Privacidade
+                </a>
+              </li>
+              <li>
+                <a href="/termos-de-uso" className="hover:text-white transition-colors">
+                  Termos de Uso
+                </a>
+              </li>
             </ul>
           </div>
           <div className="space-y-4 text-sm">

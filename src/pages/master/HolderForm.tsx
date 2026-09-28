@@ -58,8 +58,8 @@ export function HolderForm({ onSuccess }: { onSuccess: () => void }) {
     handleSubmit,
     setValue,
     formState: { errors },
-  } = useForm<FormData>({
-    resolver: zodResolver(schema),
+  } = useForm<any>({
+    resolver: zodResolver(schema) as any,
     defaultValues: {
       card_type: 'physical_virtual',
       credit_source: 'proprietary',
@@ -74,7 +74,7 @@ export function HolderForm({ onSuccess }: { onSuccess: () => void }) {
       .catch(console.error)
   }, [])
 
-  const onSubmit = async (data: FormData) => {
+  const onSubmit = async (data: any) => {
     setLoading(true)
     try {
       const fd = new FormData()
@@ -162,7 +162,9 @@ export function HolderForm({ onSuccess }: { onSuccess: () => void }) {
             </SelectContent>
           </Select>
           {errors.company_id && (
-            <span className="text-xs text-red-500">{errors.company_id.message}</span>
+            <span className="text-xs text-red-500">
+              {String(errors.company_id.message || 'Selecione uma empresa')}
+            </span>
           )}
         </div>
         <Field label="CPF" name="cpf" mask={mCpf} />

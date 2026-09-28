@@ -46,8 +46,8 @@ export function CardHolderForm({
   holders: any[]
   onSuccess: () => void
 }) {
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<any>({
+    resolver: zodResolver(formSchema) as any,
     defaultValues: {
       name: '',
       email: '',
@@ -63,7 +63,7 @@ export function CardHolderForm({
     },
   })
 
-  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+  const onSubmit = async (values: any) => {
     try {
       const payload: CardHolderData = {
         ...values,

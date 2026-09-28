@@ -18,6 +18,9 @@ import MasterHoldersPage from '@/pages/master/MasterHoldersPage'
 import MasterLixeiraPage from '@/pages/master/MasterLixeiraPage'
 import MasterSecretsPage from '@/pages/master/MasterSecretsPage'
 import MasterAsaasPage from '@/pages/master/MasterAsaasPage'
+import StoreAssetsPage from '@/pages/master/StoreAssetsPage'
+import PrivacyPolicyPage from '@/pages/public/PrivacyPolicyPage'
+import TermsOfUsePage from '@/pages/public/TermsOfUsePage'
 import CompanyDashboard from '@/pages/company/CompanyDashboard'
 import CompanyCatalogsPage from '@/pages/company/CompanyCatalogsPage'
 import CompanyCatalogDetailsPage from '@/pages/company/CompanyCatalogDetailsPage'
@@ -38,6 +41,8 @@ const App = () => (
           <Route element={<Layout />}>
             <Route path="/" element={<Index />} />
             <Route path="/catalog/:slug" element={<PublicCatalogPage />} />
+            <Route path="/politica-de-privacidade" element={<PrivacyPolicyPage />} />
+            <Route path="/termos-de-uso" element={<TermsOfUsePage />} />
           </Route>
 
           <Route element={<MasterLayout />}>
@@ -52,6 +57,7 @@ const App = () => (
             <Route path="/master/secrets" element={<MasterSecretsPage />} />
             <Route path="/master/asaas" element={<MasterAsaasPage />} />
             <Route path="/master" element={<MasterDashboard />} />
+            <Route path="/store-assets" element={<StoreAssetsPage />} />
           </Route>
 
           <Route path="/company" element={<DashboardLayout role="company" />}>

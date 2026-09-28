@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Tabs, TabsContent, ListTabs, TabsTrigger } from '@/components/ui/tabs'
 import { AsaasConfigStep } from '@/components/asaas/AsaasConfigStep'
 import { AsaasLinkGeneratorStep } from '@/components/asaas/AsaasLinkGeneratorStep'
 import { AsaasDashboardStep } from '@/components/asaas/AsaasDashboardStep'

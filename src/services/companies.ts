@@ -37,11 +37,11 @@ export const getBinLogs = async () => {
   }
 }
 
-export const createCompany = async (data: FormData) => {
+export const createCompany = async (data: any) => {
   return pb.collection<Company>('companies').create(data)
 }
 
-export const updateCompany = async (id: string, data: FormData) => {
+export const updateCompany = async (id: string, data: any) => {
   return pb.collection<Company>('companies').update(id, data)
 }
 
@@ -52,8 +52,10 @@ export const softDeleteCompany = async (id: string) => {
   return pb.collection<Company>('companies').update(id, data)
 }
 
-export const getMyCompany = async () => {
-  const userId = pb.authStore.record?.id
+export const deleteCompany = softDeleteCompany
+
+export const getMyCompany = async (userIdParam?: string) => {
+  const userId = userIdParam || pb.authStore.record?.id
   if (!userId) throw new Error('Usuário não autenticado')
 
   try {

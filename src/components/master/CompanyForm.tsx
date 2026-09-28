@@ -122,7 +122,7 @@ export function CompanyForm({ open, onOpenChange, company, companies, onSuccess 
     }
   }, [open])
 
-  const form = useForm<FormValues>({
+  const form = useForm<any>({
     resolver: zodResolver(schema) as any,
     defaultValues: {
       name: '',
@@ -132,12 +132,13 @@ export function CompanyForm({ open, onOpenChange, company, companies, onSuccess 
       modality: '1',
       gateway_provider: 'Asaas',
       status: 'active',
+      address: '',
       number: '',
       complement: '',
       neighborhood: '',
       city: '',
       state: '',
-      zip_code: '',
+      cep: '',
       social_links: {},
       phone: '',
       whatsapp: '',
@@ -472,7 +473,7 @@ export function CompanyForm({ open, onOpenChange, company, companies, onSuccess 
                               type="button"
                               variant="outline"
                               size="icon"
-                              onClick={handleFetchAddress}
+                              onClick={() => handleFetchAddress()}
                               disabled={isFetchingCep}
                             >
                               {isFetchingCep ? (

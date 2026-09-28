@@ -1,23 +1,41 @@
-<!-- HTML template for the frontend react app: https://developer.mozilla.org/en-US/docs/Web/HTML -->
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>V Club Card</title>
-    <meta name="description" content="Plataforma de cartão private label e co-branded para empresas." />
-    <meta name="author" content="Skip (https://goskip.dev)" />
-    <meta property="og:image" content="/og-image.png" />
-    <meta name="theme-color" content="#0A192F" />
+    <title>V CLUB CARD</title>
+    <meta name="description" content="Plataforma de cartão de crédito private label e co-branded para empresas e titulares." />
+    <meta name="author" content="V CLUB CARD" />
+    <meta property="og:image" content="/icons/icon-512x512.png" />
+    <meta name="theme-color" content="#0F172A" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="V Club Card" />
-    <link rel="manifest" href="/manifest.json" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="V CLUB CARD" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
   </head>
 
   <body>
     <div id="root"></div>
+
+    <!-- Immediate Service Worker registration for PWA / TWA compliance -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        // Register immediately on script execution, no delay
+        navigator.serviceWorker
+          .register('/sw.js', { scope: '/' })
+          .then(function (reg) {
+            // Check for updates
+            reg.update().catch(function () {});
+          })
+          .catch(function (err) {
+            console.warn('SW registration bypassed:', err);
+          });
+      }
+    </script>
+
     <!-- @skip-protected: Do not remove. Required for app features. -->
     <script src="https://goskip.dev/skip.js"></script>
     <!-- @skip-protected: Do not remove. App entrypoint. -->
