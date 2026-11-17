@@ -21,6 +21,7 @@ import MasterAsaasPage from '@/pages/master/MasterAsaasPage'
 import StoreAssetsPage from '@/pages/master/StoreAssetsPage'
 import PrivacyPolicyPage from '@/pages/public/PrivacyPolicyPage'
 import TermsOfUsePage from '@/pages/public/TermsOfUsePage'
+import ExclusaoDeDados from '@/pages/ExclusaoDeDados'
 import CompanyDashboard from '@/pages/company/CompanyDashboard'
 import CompanyCatalogsPage from '@/pages/company/CompanyCatalogsPage'
 import CompanyCatalogDetailsPage from '@/pages/company/CompanyCatalogDetailsPage'
@@ -43,6 +44,8 @@ const App = () => (
             <Route path="/catalog/:slug" element={<PublicCatalogPage />} />
             <Route path="/politica-de-privacidade" element={<PrivacyPolicyPage />} />
             <Route path="/termos-de-uso" element={<TermsOfUsePage />} />
+            <Route path="/excluir-conta" element={<ExclusaoDeDados />} />
+            <Route path="/exclusao-de-dados" element={<ExclusaoDeDados />} />
           </Route>
 
           <Route element={<MasterLayout />}>
